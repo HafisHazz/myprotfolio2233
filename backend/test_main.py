@@ -20,17 +20,32 @@ def test_get_portfolio() -> None:
     payload = response.json()
     assert payload["hero"]["greeting"] == "Hi, i'm hafis"
     assert len(payload["marquee_skills"]) == 21
-    assert len(payload["skills"]) == 5
-    assert len(payload["projects"]) == 3
+    assert len(payload["skills"]) == 9
+    assert len(payload["experience"]) == 1
+    assert payload["experience"][0]["company"] == "Ucpro"
+    assert len(payload["projects"]) == 7
+    assert len(payload["education"]) == 1
+    assert len(payload["certifications"]) == 2
+    assert len(payload["achievements"]) == 3
     assert payload["contact"]["email"] == "hafispmh755@gmail.com"
+    assert payload["contact"]["portfolio_handle"] == "Portfolio: hafismohamed725"
+
+
+def test_get_experience() -> None:
+    response = client.get("/api/experience")
+    assert response.status_code == 200
+    experience = response.json()
+    assert len(experience) == 1
+    assert experience[0]["role"] == "PHP Laravel Developer (Junior Developer)"
+    assert len(experience[0]["highlights"]) == 8
 
 
 def test_get_projects_filter() -> None:
-    response = client.get("/api/projects", params={"tag": "dax"})
+    response = client.get("/api/projects", params={"tag": "rfm"})
     assert response.status_code == 200
     projects = response.json()
     assert len(projects) == 1
-    assert projects[0]["title"] == "UK Road Accident Analysis"
+    assert projects[0]["title"] == "E-Commerce Customer Behavior Analysis"
 
 
 def test_serve_built_react_spa() -> None:
@@ -44,5 +59,3 @@ def test_serve_profile_photo() -> None:
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("image/")
     assert len(response.content) > 1000
-
-

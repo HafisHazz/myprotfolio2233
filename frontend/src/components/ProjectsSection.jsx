@@ -12,7 +12,7 @@ export default function ProjectsSection({ projects }) {
         if (!card || !wrapper) return
         const wr = wrapper.getBoundingClientRect()
         const pr = Math.min(1, Math.max(0, (h - wr.top) / (h + wr.height)))
-        const ts = 1 - (projects.length - 1 - i) * 0.03
+        const ts = 1 - (projects.length - 1 - i) * 0.02
         card.style.transform = `scale(${1 - (1 - ts) * pr})`
       })
     }
@@ -40,7 +40,7 @@ export default function ProjectsSection({ projects }) {
           >
             <div
               className="pc"
-              style={{ top: `calc(6rem + ${i * 28}px)` }}
+              style={{ top: `calc(5.5rem + ${i * 14}px)` }}
               ref={(el) => {
                 cardRefs.current[i] = el
               }}
@@ -65,6 +65,11 @@ export default function ProjectsSection({ projects }) {
                   </div>
                 </div>
                 <div className="k2">
+                  <ul className="proj-points">
+                    {project.highlights.map((point, idx) => (
+                      <li key={idx}>{point}</li>
+                    ))}
+                  </ul>
                   <div className="tags">
                     {project.tags.map((tag) => (
                       <em key={tag}>{tag}</em>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import AboutSection from './components/AboutSection'
 import ContactSection from './components/ContactSection'
+import CredentialsSection from './components/CredentialsSection'
+import ExperienceSection from './components/ExperienceSection'
 import HeroSection from './components/HeroSection'
 import MarqueeSection from './components/MarqueeSection'
 import ProjectsSection from './components/ProjectsSection'
@@ -65,7 +67,13 @@ export default function App() {
       <MarqueeSection skills={portfolio.marquee_skills} />
       <AboutSection about={portfolio.about} />
       <SkillsSection skills={portfolio.skills} />
+      <ExperienceSection experience={portfolio.experience} />
       <ProjectsSection projects={portfolio.projects} />
+      <CredentialsSection
+        education={portfolio.education}
+        certifications={portfolio.certifications}
+        achievements={portfolio.achievements}
+      />
       <ContactSection contact={portfolio.contact} />
     </>
   )

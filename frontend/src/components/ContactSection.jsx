@@ -2,7 +2,7 @@ export default function ContactSection({ contact }) {
   return (
     <section id="ct">
       <h2 className="h2 g">{contact.heading}</h2>
-      <p />
+      <p>{contact.portfolio_handle}</p>
       <a className="btn" href={`mailto:${contact.email}`}>
         {contact.email}
       </a>

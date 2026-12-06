@@ -39,6 +39,15 @@ class SkillItem(BaseModel):
     description: str
 
 
+class ExperienceItem(BaseModel):
+    role: str
+    company: str
+    period: str
+    location: str
+    summary: str
+    highlights: list[str]
+
+
 class ProjectStat(BaseModel):
     value: str
     label: str
@@ -49,8 +58,21 @@ class ProjectItem(BaseModel):
     category: str
     title: str
     stat: ProjectStat
+    highlights: list[str]
     tags: list[str]
     chart_data: list[int]
+
+
+class EducationItem(BaseModel):
+    degree: str
+    institution: str
+    year: str
+
+
+class CertificationItem(BaseModel):
+    title: str
+    issuer: str
+    year: str
 
 
 class ContactLink(BaseModel):
@@ -62,6 +84,7 @@ class ContactData(BaseModel):
     heading: str
     email: str
     links: list[ContactLink]
+    portfolio_handle: str
     location_line: str
 
 
@@ -71,7 +94,11 @@ class PortfolioResponse(BaseModel):
     marquee_skills: list[str]
     about: AboutData
     skills: list[SkillItem]
+    experience: list[ExperienceItem]
     projects: list[ProjectItem]
+    education: list[EducationItem]
+    certifications: list[CertificationItem]
+    achievements: list[str]
     contact: ContactData
 
 

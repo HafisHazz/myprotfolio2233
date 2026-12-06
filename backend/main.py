@@ -6,7 +6,13 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from data import PORTFOLIO_DATA
-from models import HealthResponse, PortfolioResponse, ProjectItem, SkillItem
+from models import (
+    ExperienceItem,
+    HealthResponse,
+    PortfolioResponse,
+    ProjectItem,
+    SkillItem,
+)
 
 app = FastAPI(
     title="Hafis Mohamed Portfolio API",
@@ -44,6 +50,12 @@ def get_portfolio() -> PortfolioResponse:
 def get_skills() -> list[SkillItem]:
     """Return detailed skill categories."""
     return PORTFOLIO_DATA.skills
+
+
+@app.get("/api/experience", response_model=list[ExperienceItem])
+def get_experience() -> list[ExperienceItem]:
+    """Return professional experience entries."""
+    return PORTFOLIO_DATA.experience
 
 
 @app.get("/api/projects", response_model=list[ProjectItem])
